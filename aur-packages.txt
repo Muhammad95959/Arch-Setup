@@ -1,8 +1,6 @@
 android-studio
 antigravity-cli
-auto-cpufreq
 brave-origin-bin
-collabora-office-bin
 dashbinsh
 downgrade
 dracula-cursors-git
@@ -20,8 +18,8 @@ obs-source-clone
 obs-stroke-glow-shadow
 octave-communications
 octave-symbolic
-oh-my-pi-bin
 paru
+pdfcraft-bin
 photocraft-bin
 posting-git
 pup-bin

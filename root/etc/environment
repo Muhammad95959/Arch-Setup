@@ -38,4 +38,5 @@ GTK2_RC_FILES="/home/muhammad/.config/gtk-2.0/gtkrc"
 PSQL_HISTORY="/home/muhammad/.local/share/psql_history"
 NODE_REPL_HISTORY="/home/muhammad/.local/share/node_repl_history"
 
-PATH="$PATH:/home/muhammad/.local/bin:/home/muhammad/.local/share/gem/ruby/3.4.0/bin"
+# pam_env only expands ${VAR}, never $VAR — using $PATH here breaks PATH entirely.
+PATH="${PATH}:/home/muhammad/.local/bin:/home/muhammad/.local/share/gem/ruby/3.4.0/bin"

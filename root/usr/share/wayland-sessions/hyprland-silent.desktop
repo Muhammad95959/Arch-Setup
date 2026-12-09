@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=Hyprland (silent)
 Comment=An intelligent dynamic tiling Wayland compositor
-Exec=/usr/bin/start-hyprland > /dev/null 2>&1
+Exec=/usr/local/bin/hyprland-silent
 Type=Application
 DesktopNames=Hyprland
 Keywords=tiling;wayland;compositor;

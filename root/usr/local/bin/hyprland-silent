@@ -1,0 +1,4 @@
+#!/bin/sh
+# Launcher for the "Hyprland (silent)" greetd session.
+# .desktop Exec lines are not shell-parsed, so the redirection lives here.
+exec /usr/bin/start-hyprland >/dev/null 2>&1

@@ -76,6 +76,7 @@ kitty
 kvantum
 kvantum-qt5
 lazygit
+libreoffice-still
 libva-nvidia-driver
 linux
 linux-firmware
@@ -103,6 +104,7 @@ octave
 opencl-nvidia
 openssh
 ouch
+pacman-contrib
 pass
 pavucontrol
 pdfarranger
@@ -142,10 +144,12 @@ sane-airscan
 scrcpy
 shotwell
 slurp
+snap-pac
 snapper
 snapshot
 sof-firmware
 stow
+sudo
 system-config-printer
 tealdeer
 tela-circle-icon-theme-nord
