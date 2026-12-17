@@ -12,6 +12,19 @@ sudo chmod 755 /usr/local/bin/auto-ytdlp \
                /usr/local/bin/snapper-systemd-boot.sh
 ok "root files copied"
 
+# The mkinitcpio entry is only useful when an initramfs image exists for it.
+if [[ -f /boot/loader/entries/arch-fallback.conf ]]; then
+  if command -v mkinitcpio >/dev/null; then
+    if [[ ! -f /boot/initramfs-linux.img ]]; then
+      log "Generating mkinitcpio fallback image"
+      sudo mkinitcpio -P || warn "mkinitcpio failed — fallback entry may not boot"
+    fi
+  else
+    warn "mkinitcpio not installed — removing arch-fallback.conf (booster-only boot)"
+    sudo rm -f /boot/loader/entries/arch-fallback.conf
+  fi
+fi
+
 log "Rendering boot entries"
 ROOT_UUID="$(findmnt -no UUID / || true)"
 if [[ -n "$ROOT_UUID" ]]; then
@@ -32,8 +45,12 @@ if command -v booster >/dev/null; then
   kver="$(basename "$(find /usr/lib/modules -maxdepth 1 -type d -name '[0-9]*' | sort -V | tail -n1)")"
   if [[ -n "$kver" ]]; then
     if ! sudo booster build --force --kernel-version "$kver" /boot/booster-linux.img; then
-      warn "booster build failed — regenerating mkinitcpio images as fallback"
-      sudo mkinitcpio -P
+      warn "booster build failed"
+      if command -v mkinitcpio >/dev/null; then
+        sudo mkinitcpio -P
+      else
+        warn "mkinitcpio not installed — no fallback initramfs; fix booster before rebooting"
+      fi
     fi
   else
     warn "no kernel in /usr/lib/modules — skipping booster"
@@ -41,4 +58,4 @@ if command -v booster >/dev/null; then
 fi
 
 sudo bootctl update --graceful 2>/dev/null || true
-ok "bootloader refreshed (arch.conf + arch-fallback.conf)"
+ok "bootloader refreshed"
