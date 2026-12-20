@@ -2,6 +2,7 @@ android-studio
 antigravity-cli
 brave-origin-bin
 dashbinsh
+deckcraft-bin
 downgrade
 dracula-cursors-git
 dragon-drop
@@ -28,8 +29,10 @@ python-sentencepiece-bin
 python312
 sentencepiece-bin
 sesh-bin
+sioyek-git
 telegram-desktop-bin
 ttf-vista-fonts
+ultracopier
 unimatrix-git
 ventoy-bin
 webcord-bin
