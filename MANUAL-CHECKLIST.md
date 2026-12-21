@@ -19,10 +19,10 @@ and never committed to `Arch-Setup/` or `DotFiles/`.
 ## 1. Bootloader (manual, once per disk)
 
 - `bootctl install` (the script only runs `bootctl update --graceful`).
-- `35-root-files.sh` renders `root=UUID=…` into **both**
-  `/boot/loader/entries/arch.conf` (booster) and `arch-fallback.conf`
-  (mkinitcpio), so a broken booster image still leaves a bootable entry.
-- Verify: `cat /boot/loader/entries/arch*.conf`.
+- `35-root-files.sh` renders `root=UUID=…` into
+  `/boot/loader/entries/arch.conf` (booster-only boot; no mkinitcpio fallback
+  entry — booster is the sole initramfs, so keep it healthy).
+- Verify: `cat /boot/loader/entries/arch.conf`.
 - `snapper-systemd-boot.sh` auto-detects the UUID at runtime (the hardcoded
   value inside is a fallback/reference only).
 
